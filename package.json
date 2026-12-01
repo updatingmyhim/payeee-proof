@@ -1,0 +1,43 @@
+{
+  "name": "payeeproof",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.30.3",
+  "scripts": {
+    "build": "vite build --config apps/web/vite.config.ts",
+    "check": "tsc --noEmit && npm run build",
+    "test": "node --import tsx tests/reader.test.ts && node --import tsx scripts/local-smoke.ts",
+    "test:e2e": "playwright test",
+    "test:agent": "node --env-file-if-exists=.env.local --import tsx scripts/model-evaluation.ts",
+    "local": "node --import tsx scripts/local.ts",
+    "start": "node --env-file-if-exists=.env.local --import tsx apps/server/index.ts",
+    "diana:preflight": "node --env-file-if-exists=.env.operator scripts/diana.mjs preflight",
+    "diana:deploy": "node --env-file-if-exists=.env.operator scripts/diana.mjs deploy",
+    "diana:smoke": "node --env-file-if-exists=.env.operator scripts/diana.mjs smoke",
+    "diana:window": "node --env-file-if-exists=.env.operator scripts/diana.mjs window",
+    "local:smoke": "node --import tsx scripts/local-smoke.ts"
+  },
+  "dependencies": {
+    "@cosmjs/stargate": "0.39.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/instrument-sans": "5.3.0",
+    "@openzeppelin/contracts": "5.2.0",
+    "@qorechain/sdk": "0.14.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "solc": "0.8.28",
+    "tsx": "4.20.6",
+    "viem": "2.38.5",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "pnpm": "10.30.3",
+    "typescript": "5.9.3",
+    "vite": "7.2.2"
+  }
+}

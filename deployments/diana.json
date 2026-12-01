@@ -1,0 +1,18 @@
+{
+  "chainId": 9800,
+  "nativeChainId": "qorechain-diana",
+  "status": "awaiting-deployment",
+  "address": null,
+  "owner": null,
+  "agent": null,
+  "deployer": null,
+  "supplierSigner": null,
+  "payoutWallet": null,
+  "abiHash": null,
+  "runtimeCodeHash": null,
+  "deploymentBlock": null,
+  "commitSha": null,
+  "deployTxHash": null,
+  "agentAuthorization": null,
+  "settlement": null
+}

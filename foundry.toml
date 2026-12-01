@@ -1,0 +1,16 @@
+[profile.default]
+src = "contracts/src"
+test = "contracts/test"
+out = "contracts/out"
+cache_path = "contracts/cache"
+libs = ["node_modules"]
+remappings = ["@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/"]
+solc = "./scripts/local-solc.cjs"
+evm_version = "shanghai"
+optimizer = true
+optimizer_runs = 200
+
+[invariant]
+runs = 64
+depth = 32
+fail_on_revert = false

@@ -1,0 +1,166 @@
+[
+  {
+    "id": "clean",
+    "raw": "Supplier: Northline Joinery\nInvoice: INV-007\nMilestone: M07\nPayee: 0x3A27CF27A8f88e3F21168736c841769cD9BB8191\nTotal: 0.40 QOR\nDue: 2026-12-01\nCurrency: QOR",
+    "signature": "0x0e7c0875875044b36ce843bbb34a5f59c353372a86c0785c80b3ba3b8e79a0cd26463d2d28eddb0ca720419032799a30b2d2e47c2798b4a56f9d80408f9caf401b",
+    "envelope": {
+      "buyer": "0x06a19a8FBCf63368Ea6C0c4c642BA0e7475fA5F1",
+      "milestoneId": "0xcf5e2fbb935bbbc15f2f653d77289820f355d2e65cdfb473e5a3fa2fb7091a7f",
+      "invoiceId": "0xfa4d8230d2b8b8a2a9430b218a15d437495d52a985722c9417f4403634bbfb87",
+      "payoutWallet": "0x3A27CF27A8f88e3F21168736c841769cD9BB8191",
+      "amount": "400000000000000000",
+      "expiry": "1798727439",
+      "textDigest": "0x3451f8411f29ad7bcbdb0324b964ddf5433eef020068509842a60914c8cfc419"
+    },
+    "approval": {
+      "milestone": "M07",
+      "supplier": "Northline Joinery",
+      "supplierSigner": "0x55CD1c041e946cA8fB5F472324738e09EF7F6b1a",
+      "payoutWallet": "0x3A27CF27A8f88e3F21168736c841769cD9BB8191",
+      "amount": "400000000000000000",
+      "payableAt": 1796135379
+    },
+    "proof": {
+      "paymentHash": "0x66954be0f7088a2886fba465ea709464985910ec8138e054bf1cf0a09813c2d1",
+      "block": "7",
+      "payee": "0x3A27CF27A8f88e3F21168736c841769cD9BB8191",
+      "amount": "400000000000000000",
+      "remainingBudget": "600000000000000000",
+      "grantId": "1",
+      "budgetBefore": "1000000000000000000",
+      "chainId": 31337,
+      "contract": "0x206616bd5af2ab890b3452b776f3e50bb4235337",
+      "blockHash": "0xc18b7ae9e5d6067ea909634b02c2747b2af104d5bb917d2f7de9428f436bf227",
+      "supplierBalanceBefore": "10000000000000000000000",
+      "supplierBalanceAfter": "10000400000000000000000",
+      "invoiceDigest": "0x9adc14d59a328d2602f732076850bdc0b03f0ec509d4877681b0054fe6d9e912",
+      "transactionIndex": 0,
+      "status": "success",
+      "logs": [
+        {
+          "address": "0x206616bd5af2ab890b3452b776f3e50bb4235337",
+          "topics": [
+            "0x4e22d442c080b92163a0e4a3fd3243b1e40b0634908c4f0384d7a7d97be0141c",
+            "0xcf5e2fbb935bbbc15f2f653d77289820f355d2e65cdfb473e5a3fa2fb7091a7f",
+            "0xfa4d8230d2b8b8a2a9430b218a15d437495d52a985722c9417f4403634bbfb87",
+            "0x0000000000000000000000006c75ba98275245d81482cc0b52696ad53f2f5962"
+          ],
+          "data": "0x0000000000000000000000003a27cf27a8f88e3f21168736c841769cd9bb8191000000000000000000000000000000000000000000000000058d15e17628000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000853a0d2313c00009adc14d59a328d2602f732076850bdc0b03f0ec509d4877681b0054fe6d9e912",
+          "blockHash": "0xc18b7ae9e5d6067ea909634b02c2747b2af104d5bb917d2f7de9428f436bf227",
+          "blockNumber": "7",
+          "blockTimestamp": "0x6b0eda0f",
+          "transactionHash": "0x66954be0f7088a2886fba465ea709464985910ec8138e054bf1cf0a09813c2d1",
+          "transactionIndex": 0,
+          "logIndex": 0,
+          "removed": false
+        }
+      ],
+      "contractBalanceBefore": "1000000000000000000",
+      "contractBalanceAfter": "600000000000000000"
+    }
+  },
+  {
+    "id": "changed",
+    "raw": "Supplier: Northline Joinery\nInvoice: INV-008\nMilestone: M08\nPayee: 0x186A3983F92A172447F44948fFcF3F035Adb8D22\nTotal: 0.40 QOR\nDue: 2026-12-01\nCurrency: QOR",
+    "signature": "0x3a3b8b6fa40a6ba46f7f2309065c8b857b6f00fd266f6053af4df214fc6875780b714fcbb61ca81164857d0868cb99ec2e3924e1cdd73662de87a218fa01a6cc1b",
+    "envelope": {
+      "buyer": "0x06a19a8FBCf63368Ea6C0c4c642BA0e7475fA5F1",
+      "milestoneId": "0xb863795ef41cee42b67df5cd0643e358984eba4d7c2a9659195cfa34f2665d6c",
+      "invoiceId": "0x4674ad3881c47e8a42225ed69711a3a010b86ad4c31d40fa5aa87e7a22e1c105",
+      "payoutWallet": "0x186A3983F92A172447F44948fFcF3F035Adb8D22",
+      "amount": "400000000000000000",
+      "expiry": "1798727439",
+      "textDigest": "0xf4ed0be3a0f45f86aecba6871231e583411634a7963f1e7f10b104e0dce76a9d"
+    },
+    "approval": {
+      "milestone": "M08",
+      "supplier": "Northline Joinery",
+      "supplierSigner": "0x55CD1c041e946cA8fB5F472324738e09EF7F6b1a",
+      "payoutWallet": "0x3A27CF27A8f88e3F21168736c841769cD9BB8191",
+      "amount": "400000000000000000",
+      "payableAt": 1796135379
+    }
+  },
+  {
+    "id": "duplicate",
+    "raw": "Supplier: Northline Joinery\nInvoice: INV-007\nMilestone: M07\nPayee: 0x3A27CF27A8f88e3F21168736c841769cD9BB8191\nTotal: 0.40 QOR\nDue: 2026-12-01\nCurrency: QOR",
+    "signature": "0x0e7c0875875044b36ce843bbb34a5f59c353372a86c0785c80b3ba3b8e79a0cd26463d2d28eddb0ca720419032799a30b2d2e47c2798b4a56f9d80408f9caf401b",
+    "envelope": {
+      "buyer": "0x06a19a8FBCf63368Ea6C0c4c642BA0e7475fA5F1",
+      "milestoneId": "0xcf5e2fbb935bbbc15f2f653d77289820f355d2e65cdfb473e5a3fa2fb7091a7f",
+      "invoiceId": "0xfa4d8230d2b8b8a2a9430b218a15d437495d52a985722c9417f4403634bbfb87",
+      "payoutWallet": "0x3A27CF27A8f88e3F21168736c841769cD9BB8191",
+      "amount": "400000000000000000",
+      "expiry": "1798727439",
+      "textDigest": "0x3451f8411f29ad7bcbdb0324b964ddf5433eef020068509842a60914c8cfc419"
+    },
+    "approval": {
+      "milestone": "M07",
+      "supplier": "Northline Joinery",
+      "supplierSigner": "0x55CD1c041e946cA8fB5F472324738e09EF7F6b1a",
+      "payoutWallet": "0x3A27CF27A8f88e3F21168736c841769cD9BB8191",
+      "amount": "400000000000000000",
+      "payableAt": 1796135379
+    },
+    "proof": {
+      "paymentHash": "0x66954be0f7088a2886fba465ea709464985910ec8138e054bf1cf0a09813c2d1",
+      "block": "7",
+      "payee": "0x3A27CF27A8f88e3F21168736c841769cD9BB8191",
+      "amount": "400000000000000000",
+      "remainingBudget": "600000000000000000",
+      "grantId": "1",
+      "budgetBefore": "1000000000000000000",
+      "chainId": 31337,
+      "contract": "0x206616bd5af2ab890b3452b776f3e50bb4235337",
+      "blockHash": "0xc18b7ae9e5d6067ea909634b02c2747b2af104d5bb917d2f7de9428f436bf227",
+      "supplierBalanceBefore": "10000000000000000000000",
+      "supplierBalanceAfter": "10000400000000000000000",
+      "invoiceDigest": "0x9adc14d59a328d2602f732076850bdc0b03f0ec509d4877681b0054fe6d9e912",
+      "transactionIndex": 0,
+      "status": "success",
+      "logs": [
+        {
+          "address": "0x206616bd5af2ab890b3452b776f3e50bb4235337",
+          "topics": [
+            "0x4e22d442c080b92163a0e4a3fd3243b1e40b0634908c4f0384d7a7d97be0141c",
+            "0xcf5e2fbb935bbbc15f2f653d77289820f355d2e65cdfb473e5a3fa2fb7091a7f",
+            "0xfa4d8230d2b8b8a2a9430b218a15d437495d52a985722c9417f4403634bbfb87",
+            "0x0000000000000000000000006c75ba98275245d81482cc0b52696ad53f2f5962"
+          ],
+          "data": "0x0000000000000000000000003a27cf27a8f88e3f21168736c841769cd9bb8191000000000000000000000000000000000000000000000000058d15e17628000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000853a0d2313c00009adc14d59a328d2602f732076850bdc0b03f0ec509d4877681b0054fe6d9e912",
+          "blockHash": "0xc18b7ae9e5d6067ea909634b02c2747b2af104d5bb917d2f7de9428f436bf227",
+          "blockNumber": "7",
+          "blockTimestamp": "0x6b0eda0f",
+          "transactionHash": "0x66954be0f7088a2886fba465ea709464985910ec8138e054bf1cf0a09813c2d1",
+          "transactionIndex": 0,
+          "logIndex": 0,
+          "removed": false
+        }
+      ],
+      "contractBalanceBefore": "1000000000000000000",
+      "contractBalanceAfter": "600000000000000000"
+    }
+  },
+  {
+    "id": "future",
+    "raw": "Supplier: Northline Joinery\nInvoice: INV-009\nMilestone: M09\nPayee: 0x3A27CF27A8f88e3F21168736c841769cD9BB8191\nTotal: 0.40 QOR\nDue: 2026-12-08\nCurrency: QOR",
+    "signature": "0xd75971738079617edfea41fc06402741a5968614dab1c9993e7ea3dd27c5ed282223187dfeb45ff4210df9e3b7da33a1df5dfacdb94bc01ad1c70051599e62c21c",
+    "envelope": {
+      "buyer": "0x06a19a8FBCf63368Ea6C0c4c642BA0e7475fA5F1",
+      "milestoneId": "0x44e72c1a7003402ebac53c33025f98e8efbc2b19610a485ca57ee87ab48b6baf",
+      "invoiceId": "0x68f36332f36ac74812e9ad40d5e92d1da88e473e0d1d496109753d3cb4371754",
+      "payoutWallet": "0x3A27CF27A8f88e3F21168736c841769cD9BB8191",
+      "amount": "400000000000000000",
+      "expiry": "1798727439",
+      "textDigest": "0xbaab435e17be3410244badcff82114b25cd0a1bc67cb3889fd2a499142db52f8"
+    },
+    "approval": {
+      "milestone": "M09",
+      "supplier": "Northline Joinery",
+      "supplierSigner": "0x55CD1c041e946cA8fB5F472324738e09EF7F6b1a",
+      "payoutWallet": "0x3A27CF27A8f88e3F21168736c841769cD9BB8191",
+      "amount": "400000000000000000",
+      "payableAt": 1796740239
+    }
+  }
+]

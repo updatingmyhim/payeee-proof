@@ -1,0 +1,61 @@
+{
+  "mode": "Recorded local Anvil",
+  "recordedAt": "2026-12-01T14:30:39.495Z",
+  "chainId": 31337,
+  "contract": "0x206616bd5af2ab890b3452b776f3e50bb4235337",
+  "owner": "0x06a19a8FBCf63368Ea6C0c4c642BA0e7475fA5F1",
+  "agent": "0x6c75ba98275245d81482CC0B52696AD53F2f5962",
+  "deployer": "0xF4235E35790DD6df324C31E8B1B6F77c63736BF9",
+  "supplierSigner": "0x55CD1c041e946cA8fB5F472324738e09EF7F6b1a",
+  "payoutWallet": "0x3A27CF27A8f88e3F21168736c841769cD9BB8191",
+  "creation": "0x9d354f850e54e7e365c0ff373528c4b38c3b63405fa6496f9bdbb9ad7640d963",
+  "deploymentBlock": "1",
+  "abiHash": "0xc0e9091cdb2920c6c08b750b6190a93026070a63f26ea8e05874558e33379d08",
+  "runtimeCodeHash": "0x174901b2eaaa90a3c69e5088fc83799d505cfb5b8fea1e6eb25d091bd27fb17c",
+  "cap": "500000000000000000",
+  "budget": "1000000000000000000",
+  "remainingBudget": "600000000000000000",
+  "simulation": {
+    "M08": "InvoiceMismatch",
+    "M09": "NotDue",
+    "M07AfterPayment": "MilestoneUnavailable"
+  },
+  "proof": {
+    "paymentHash": "0x66954be0f7088a2886fba465ea709464985910ec8138e054bf1cf0a09813c2d1",
+    "block": "7",
+    "payee": "0x3A27CF27A8f88e3F21168736c841769cD9BB8191",
+    "amount": "400000000000000000",
+    "remainingBudget": "600000000000000000",
+    "grantId": "1",
+    "budgetBefore": "1000000000000000000",
+    "chainId": 31337,
+    "contract": "0x206616bd5af2ab890b3452b776f3e50bb4235337",
+    "blockHash": "0xc18b7ae9e5d6067ea909634b02c2747b2af104d5bb917d2f7de9428f436bf227",
+    "supplierBalanceBefore": "10000000000000000000000",
+    "supplierBalanceAfter": "10000400000000000000000",
+    "invoiceDigest": "0x9adc14d59a328d2602f732076850bdc0b03f0ec509d4877681b0054fe6d9e912",
+    "transactionIndex": 0,
+    "status": "success",
+    "logs": [
+      {
+        "address": "0x206616bd5af2ab890b3452b776f3e50bb4235337",
+        "topics": [
+          "0x4e22d442c080b92163a0e4a3fd3243b1e40b0634908c4f0384d7a7d97be0141c",
+          "0xcf5e2fbb935bbbc15f2f653d77289820f355d2e65cdfb473e5a3fa2fb7091a7f",
+          "0xfa4d8230d2b8b8a2a9430b218a15d437495d52a985722c9417f4403634bbfb87",
+          "0x0000000000000000000000006c75ba98275245d81482cc0b52696ad53f2f5962"
+        ],
+        "data": "0x0000000000000000000000003a27cf27a8f88e3f21168736c841769cd9bb8191000000000000000000000000000000000000000000000000058d15e17628000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000853a0d2313c00009adc14d59a328d2602f732076850bdc0b03f0ec509d4877681b0054fe6d9e912",
+        "blockHash": "0xc18b7ae9e5d6067ea909634b02c2747b2af104d5bb917d2f7de9428f436bf227",
+        "blockNumber": "7",
+        "blockTimestamp": "0x6b0eda0f",
+        "transactionHash": "0x66954be0f7088a2886fba465ea709464985910ec8138e054bf1cf0a09813c2d1",
+        "transactionIndex": 0,
+        "logIndex": 0,
+        "removed": false
+      }
+    ],
+    "contractBalanceBefore": "1000000000000000000",
+    "contractBalanceAfter": "600000000000000000"
+  }
+}
