@@ -129,65 +129,7 @@ Currency: QOR
 
 ---
 
-## 5. The maths behind each decision
-
-**Text binding.** The supplier signs a hash of the exact invoice bytes, so a one-byte edit (an extra space, CRLF instead of LF) breaks it:
-
-$$
-\text{textDigest} = \operatorname{keccak256}\big(\operatorname{utf8}(\text{invoice})\big)
-$$
-
-**Invoice signature (EIP-712).** The envelope binds buyer, milestone, invoice, payee, amount, expiry and text digest to one chain and one contract:
-
-$$
-d = \operatorname{keccak256}\big(\texttt{0x1901} \,\|\, \text{domainSeparator}(\text{"PayeeProof"}, 1, 9800, \text{account}) \,\|\, \text{hashStruct}(\text{Invoice})\big)
-$$
-
-$$
-\text{accept} \iff \operatorname{ecrecover}(d, \sigma) = m.\text{supplierSigner}
-$$
-
-**Identifiers.** Milestone and invoice IDs are opaque on chain: $\text{id} = \operatorname{keccak256}(\text{"M07"})$.
-
-**Spending rules enforced by the contract.** For each settlement of milestone $m$ under grant $g$:
-
-$$
-m.\text{amount} \le g.\text{perPaymentCap} \quad\wedge\quad m.\text{amount} \le g.\text{remainingBudget} \quad\wedge\quad t \ge m.\text{payableAt} \quad\wedge\quad t < g.\text{expiresAt}
-$$
-
-and the payee and amount come from storage, not from the agent:
-
-$$
-\text{recipient} = m.\text{payoutWallet}, \qquad \text{value} = m.\text{amount}
-$$
-
-**Invariant (fuzzed in Foundry).** Each milestone pays at most once, and total spend never exceeds the grant:
-
-$$
-\sum_{i \in \text{paid}} m_i.\text{amount} \;\le\; g.\text{totalBudget}, \qquad \lvert\{\text{settlements of } m\}\rvert \le 1
-$$
-
-With the demo grant (cap 0.50 QOR, budget 1.00 QOR) and 0.40 QOR milestones, at most two milestones can ever be paid: $\lfloor 1.00 / 0.40 \rfloor = 2$.
-
-**Units.** EVM QOR uses 18 decimals and native QOR uses 6 (uqor):
-
-$$
-1\ \text{QOR} = 10^{18}\ \text{wei} = 10^{6}\ \text{uqor}, \qquad 1\ \text{uqor} = 10^{12}\ \text{wei}
-$$
-
-**Post-quantum window budget.** The native window caps the fees the agent may spend. Each transaction's maximum cost is rounded **up** to whole uqor, then multiplied by the number of allowed transactions ([`scripts/diana.mjs`](scripts/diana.mjs)):
-
-$$
-\text{gas} = \left\lceil 1.2 \times \text{estimateGas} \right\rceil, \qquad
-\text{perTx} = \left\lceil \frac{\text{gas} \times \text{maxFeePerGas}}{10^{12}} \right\rceil\ \text{uqor}, \qquad
-\text{maxValue} = \text{perTx} \times \text{slots}
-$$
-
-The settlement call sends zero value. The contract pays suppliers from its own balance, so the window limits fees while the contract budget limits payouts.
-
----
-
-## 6. Settlement lifecycle
+## 5. Settlement lifecycle
 
 ```mermaid
 stateDiagram-v2
@@ -209,7 +151,7 @@ stateDiagram-v2
 
 ---
 
-## 7. QoreChain integration
+## 6. QoreChain integration
 
 PayeeProof uses `@qorechain/sdk@0.14.0` for native post-quantum authorization and viem for EVM calls.
 
@@ -256,7 +198,7 @@ The public judge desk replays a recorded local run so it works without a wallet:
 
 ---
 
-## 8. Post-Quantum AI Agents: requirement mapping
+## 7. Post-Quantum AI Agents: requirement mapping
 
 | Track requirement | PayeeProof |
 | - | - |
@@ -268,7 +210,7 @@ The public judge desk replays a recorded local run so it works without a wallet:
 
 ---
 
-## 9. Tests
+## 8. Tests
 
 | Command | What it proves | Status |
 | - | - | - |
@@ -281,7 +223,7 @@ The public judge desk replays a recorded local run so it works without a wallet:
 
 ---
 
-## 10. Run it locally
+## 9. Run it locally
 
 Requires Node.js ≥ 22.5 (built-in `node:sqlite`).
 
@@ -315,17 +257,7 @@ npm run diana:smoke <settlement-hash>
 
 ---
 
-## 11. Known limitations
-
-1. The deterministic parser accepts only the strict 7-line, QOR-only invoice format. PDFs, multi-line descriptions and other currencies are out of scope.
-2. Live intake maps milestones `M07`–`M09` to one supplier, Northline Joinery. A real deployment needs a supplier directory.
-3. The public site runs the recorded local replay and rejects writes with `403 LOCAL_REPLAY_READ_ONLY`.
-4. One worker with SQLite. Running several replicas would need a shared store and nonce coordination.
-5. Real-world supplier identity and confirmation that work was done remain human responsibilities.
-
----
-
-## 12. Repository structure
+## 10. Repository structure
 
 ```text
 apps/server/        HTTP API, AI reader + 7 checks, SQLite store, settlement worker, Diana rail
@@ -340,7 +272,7 @@ demo/               demo video, cover image and video source
 
 ---
 
-## 13. Credits
+## 11. Credits
 
 - [`@qorechain/sdk`](https://docs.qorechain.io/) 0.14.0. The native hybrid flow follows the pattern in [qorechain/build-before-qday](https://github.com/qorechain/build-before-qday) Workshop 2; no upstream code was copied.
 - [OpenZeppelin Contracts](https://github.com/OpenZeppelin/openzeppelin-contracts) 5.2.0 (`ECDSA`, `EIP712`, `ReentrancyGuard`), [viem](https://viem.sh), React, Vite.
