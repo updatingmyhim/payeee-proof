@@ -1,5 +1,7 @@
 # PayeeProof
 
+[![Built on QoreChain](https://build.qorechain.io/badge/payeeproof.svg)](https://build.qorechain.io/p/payeeproof)
+
 **An AI payment agent that pays subcontractors on time, and only the right ones.**
 
 PayeeProof is a zero-trust accounts-payable desk for small construction builders. A finance lead approves a supplier, a payout wallet and a milestone **once, on chain**. An AI agent then reads each signed supplier invoice, checks it with seven deterministic checks, and releases the exact amount when it is due. If an invoice asks for a different payout wallet, PayeeProof **holds** it and highlights the changed characters. The smart contract enforces the same rule, so the agent can never redirect the money.
