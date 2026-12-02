@@ -1,0 +1,58 @@
+[
+[
+"s01",
+"Seventy-nine percent of UK subcontractors are always paid late."
+],
+[
+"s02",
+"And in the first half of this year, invoice and mandate scams took eighteen point seven million pounds."
+],
+[
+"s03",
+"So small builders are stuck. Pay slowly, and hurt the people who did the work. Or automate, and let one edited email, or one fooled AI, change who gets paid."
+],
+[
+"s04",
+"Meet Payee Proof. An AI payment agent for construction payables, where every invoice is verified, before a single unit of value moves."
+],
+[
+"s05",
+"It starts with one human decision. The finance lead checks the work and the supplier, then commits it on chain. The supplier's signing key. The payout wallet. The exact amount. And the due date."
+],
+[
+"s06",
+"When Northline Joinery sends invoice seven, it arrives as signed text. The AI reader extracts every field, but must quote each one, verbatim, from the original bytes. It holds no keys. No database writes. No transaction tools."
+],
+[
+"s07",
+"Then seven deterministic gates run. Signature. Byte digest. Payee. Amount. Quoted evidence. Milestone binding. And the due window. Seven of seven."
+],
+[
+"s08",
+"The agent calls one function. The contract reads the payee and the amount from its own storage, never from the agent. It marks the milestone paid, then transfers exactly zero point four core."
+],
+[
+"s09",
+"The receipt decodes on chain. Supplier balance, up by zero point four. Agent budget, down to zero point six. Deliver the same invoice twice, and you get the original receipt back. It pays once."
+],
+[
+"s10",
+"Now, invoice eight. Same supplier. Same amount. A valid signature. But the payout wallet has changed."
+],
+[
+"s11",
+"Payee Proof holds it, and shows exactly which characters differ. There is no one-click override. A new wallet must be verified out of band, and approved by the buyer. And if the agent tried anyway, the contract would revert."
+],
+[
+"s12",
+"On Core Chain Diana, the agent's power is scoped by a hybrid, post-quantum signature. An M L D S A eighty-seven authorized window allows one target contract, three transactions, and one hundred and twenty blocks. Inside it, the contract caps each payment at zero point five core, and one core in total. The post-quantum key never touches the server."
+],
+[
+"s13",
+"Every signed transaction is saved before broadcast, so a restart reconciles instead of paying twice. And anyone can trace each decision, from the original invoice, to the receipt, or the exact discrepancy. No wallet required."
+],
+[
+"s14",
+"Payee Proof. Pay subcontractors on time. And only the right ones."
+]
+]

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IS;src:url(fonts/instrument-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:IS;src:url(fonts/instrument-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:IS;src:url(fonts/instrument-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:IS;src:url(fonts/instrument-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:SER;src:url(fonts/instrument-serif-latin-400-normal.woff2)}
+@font-face{font-family:SER;src:url(fonts/instrument-serif-latin-400-italic.woff2);font-style:italic}
+@font-face{font-family:MONO;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:MONO;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:MONO;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2);font-weight:600}
+:root{--bg:#05070d;--blue:#3d5bff;--amber:#f5b62a;--green:#3ddc97;--red:#ff5a5f;--text:#eef1f7;--muted:#8a93a8;--line:rgba(255,255,255,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:IS;color:var(--text);-webkit-font-smoothing:antialiased}
+#bg{position:absolute;inset:0}
+#dots{position:absolute;inset:0}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.75) 100%);pointer-events:none}
+#grain{position:absolute;inset:-50%;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.scene{position:absolute;inset:0;opacity:0}
+.abs{position:absolute}
+.mono{font-family:MONO}
+.ser{font-family:SER;font-style:italic;font-weight:400}
+.kicker{position:absolute;left:96px;top:64px;font-family:MONO;font-size:15px;letter-spacing:.18em;color:var(--amber);text-transform:uppercase}
+.kicker b{color:var(--muted);font-weight:400}
+.head{position:absolute;left:94px;top:96px;font-size:56px;font-weight:700;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
+.head .ser{text-transform:none;color:var(--amber);font-size:62px;letter-spacing:0;margin-left:10px}
+#cap{position:absolute;left:0;right:0;bottom:48px;text-align:center;font-size:30px;font-weight:500;line-height:1.35;padding:0 300px;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+#cap span{transition:none}
+#tag{position:absolute;right:96px;top:66px;font-family:MONO;font-size:13px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.win{position:absolute;border-radius:14px;overflow:hidden;background:#0d1120;box-shadow:0 40px 120px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08)}
+.win .bar{height:38px;background:#121729;display:flex;align-items:center;padding:0 16px;gap:8px;border-bottom:1px solid rgba(255,255,255,.06)}
+.win .bar i{width:12px;height:12px;border-radius:50%;display:block}
+.win .url{margin-left:18px;font-family:MONO;font-size:13px;color:#9aa3ba;background:#0a0e1b;border-radius:7px;padding:5px 14px;flex:0 0 auto}
+.win .vp{position:absolute;left:0;top:38px;right:0;bottom:0;overflow:hidden;background:#efe9dc}
+.win .cam{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
+.win .cam img{position:absolute;left:0;top:0;width:1600px;height:900px}
+.hl{position:absolute;border:3px solid var(--amber);border-radius:10px;box-shadow:0 0 0 9999px rgba(5,7,13,.0),0 0 40px rgba(245,182,42,.55)}
+.chip{position:absolute;font-family:MONO;font-size:17px;padding:11px 18px;border-radius:999px;background:rgba(14,18,32,.92);border:1px solid rgba(255,255,255,.14);white-space:nowrap;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.card{position:absolute;background:linear-gradient(180deg,rgba(20,26,46,.92),rgba(11,14,26,.92));border:1px solid rgba(255,255,255,.1);border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,.55)}
+.badge{font-family:MONO;font-size:15px;letter-spacing:.12em;padding:5px 12px;border-radius:7px}
+.ok{color:var(--green);background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.bad{color:var(--red);background:rgba(255,90,95,.12);border:1px solid rgba(255,90,95,.4)}
+.warn{color:var(--amber);background:rgba(245,182,42,.12);border:1px solid rgba(245,182,42,.4)}
+.honest{position:absolute;left:0;right:0;text-align:center;font-family:MONO;font-size:13px;letter-spacing:.14em;color:#6f7891;text-transform:uppercase}
+</style></head>
+<body><div id="stage">
+<canvas id="bg" width="1920" height="1080"></canvas>
+<canvas id="dots" width="1920" height="1080"></canvas>
+<div id="scenes"></div>
+<div id="vig"></div>
+<div id="tag"></div>
+<div id="cap"></div>
+<div id="grain"></div>
+<div id="fade" class="abs" style="inset:0;background:#000;opacity:0"></div>
+</div>
+<script src="timeline.js"></script>
+<script>
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-clamp(x),3), eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const prog=(t,a,d)=>clamp((t-a)/d);
+const lerp=(a,b,p)=>a+(b-a)*p;
+function el(tag,cls,html,parent,style){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(style)Object.assign(e.style,style);(parent||document.body).appendChild(e);return e}
+function show(e,t,a,d=.7,o={}){const p=eo(prog(t,a,d));const y=o.y??26,x=o.x??0,b=o.blur??10,s=o.s??1;e.style.opacity=p*(o.max??1);e.style.transform=`translate(${(1-p)*x}px,${(1-p)*y}px) scale(${lerp(s,1,p)})`;e.style.filter=b?`blur(${(1-p)*b}px)`:'';return p}
+function hide(e,t,a,d=.5){const p=eio(prog(t,a,d));if(p>0){e.style.opacity=parseFloat(e.style.opacity||1)*(1-p);e.style.filter=`blur(${p*8}px)`}return p}
+const SC={};
+const stage=document.getElementById('scenes');
+// helpers per scene
+function ctx(s){const rel=x=>x-s.start;return{
+  vo:rel(s.vo),end:s.dur,vodur:s.vodur,
+  at:f=>rel(s.vo)+s.vodur*f,
+  w:(sub,n=0)=>{let c=0;for(let i=0;i<s.words.length;i++){if(s.words[i].toLowerCase().replace(/[^a-z0-9£%.-]/g,'').startsWith(sub.toLowerCase())){if(c++===n)return rel(s.wt[i])}}console.warn('no word',sub,s.id);return rel(s.vo)}}}
+// ---------- window component
+function makeWin(parent,x,y,w,h,imgs,url='payeeproof.onrender.com/judge'){
+  const W=el('div','win',null,parent,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+  W.innerHTML=`<div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">🔒 ${url}</div></div>`;
+  const vp=el('div','vp',null,W);const cam=el('div','cam',null,vp);
+  const im={};imgs.forEach(n=>{im[n]=el('img',null,null,cam);im[n].src='img/'+n+'.png';im[n].style.opacity=0});
+  const ov=el('div',null,null,vp,{position:'absolute',inset:'0'});
+  return {W,vp,cam,im,ov,w,h:h-38,hls:[]}
+}
+function camRect(win,r){const z=Math.min(win.w/r[2],win.h/r[3])*0.94;const zz=clamp(z,win.w/1600,3);return{z:zz,x:win.w/2-(r[0]+r[2]/2)*zz,y:win.h/2-(r[1]+r[3]/2)*zz}}
+function camSet(win,t,keys){ // keys: [{t,r,d,img}]
+  let cur=camRect(win,[0,0,1600,900]);let prev=cur;let img=keys[0].img;let fadeFrom=null,fp=1;
+  for(const k of keys){if(t<k.t)break;const target=camRect(win,k.r);const p=eio(prog(t,k.t,k.d??1.2));
+    if(k.img&&k.img!==img){fadeFrom=img;img=k.img;fp=eio(prog(t,k.t,.6));if(k.cut){prev=target}}
+    cur={z:lerp(prev.z,target.z,p),x:lerp(prev.x,target.x,p),y:lerp(prev.y,target.y,p)};prev=cur}
+  // slow drift
+  const dz=1+0.012*Math.sin(t*.4);
+  win.cam.style.transform=`translate(${cur.x}px,${cur.y}px) scale(${cur.z*dz})`;
+  for(const n in win.im){win.im[n].style.opacity=n===img?fp:(n===fadeFrom?1-fp:0)}
+  win._c={...cur,z:cur.z*dz};
+}
+function hlBox(win,r,t,a,b=1e9,color){if(!win._h)win._h={};const key=r.join();let h=win._h[key];if(!h){h=el('div','hl',null,win.ov);if(color)h.style.borderColor=color;win._h[key]=h}
+  const c=win._c;h.style.left=(c.x+r[0]*c.z-8)+'px';h.style.top=(c.y+r[1]*c.z-8)+'px';h.style.width=(r[2]*c.z+16)+'px';h.style.height=(r[3]*c.z+16)+'px';
+  const p=eo(prog(t,a,.45))*(1-eio(prog(t,b,.4)));h.style.opacity=p;h.style.transform=`scale(${lerp(1.06,1,p)})`}
+function kickHead(root,k,h){const K=el('div','kicker',k,root);const H=el('div','head',h,root);return[K,H]}
+function sceneIn(root,t,S){root.style.opacity=eo(prog(t,0,.5))*(1-eio(prog(t,S.end-.45,.45)))}
+
+// =========== SCENES
+SC.s01={build(r){
+  r.n=el('div','abs',`<span>0</span><span style="font-size:.6em;vertical-align:.32em;color:var(--amber)">%</span>`,r,{left:0,right:0,top:'250px',textAlign:'center',fontFamily:'SER',fontSize:'300px',lineHeight:'1'});
+  r.a=el('div','abs','of UK subcontractors are <span class="ser" style="color:var(--amber);font-size:1.12em">always</span> paid late.',r,{left:0,right:0,top:'600px',textAlign:'center',fontSize:'46px',fontWeight:600});
+  r.s=el('div','abs honest','Source · UK Small Business Commissioner · 25 Nov 2026 · Payapps research',r,{top:'700px'});
+},upd(r,t,S){sceneIn(r,t,S);show(r.n,t,S.vo-.6,1);r.n.firstChild.textContent=Math.round(79*eo(prog(t,S.vo-.3,1.6)));show(r.a,t,S.w('of'),.8);show(r.s,t,S.w('paid'),.8)}};
+
+SC.s02={build(r){
+  r.n=el('div','abs','£<span>0.0</span>M',r,{left:0,right:0,top:'250px',textAlign:'center',fontFamily:'SER',fontSize:'280px',lineHeight:'1',color:'#fff'});
+  r.a=el('div','abs','lost to <span class="ser" style="color:var(--red);font-size:1.12em">invoice &amp; mandate scams</span> · Jan–Jun 2026',r,{left:0,right:0,top:'580px',textAlign:'center',fontSize:'44px',fontWeight:600});
+  r.b=el('div','abs mono','£14.0M of it from business accounts',r,{left:0,right:0,top:'660px',textAlign:'center',fontSize:'22px',color:'var(--muted)'});
+  r.s=el('div','abs honest','Source · UK Finance · Half Year Fraud Report 2026',r,{top:'730px'});
+},upd(r,t,S){sceneIn(r,t,S);show(r.n,t,S.vo-.3,1);r.n.querySelector('span').textContent=(18.7*eo(prog(t,S.w('scams'),1.8))).toFixed(1);show(r.a,t,S.w('invoice'),.8);show(r.b,t,S.w('eighteen'),.8);show(r.s,t,S.w('million'),.8)}};
+
+SC.s03={build(r){
+  r.h=el('div','abs','Small builders are <span class="ser" style="color:var(--amber)">stuck.</span>',r,{left:0,right:0,top:'150px',textAlign:'center',fontSize:'64px',fontWeight:700});
+  const mk=(x,title,sub,col)=>{const c=el('div','card',`<div class="mono" style="font-size:15px;letter-spacing:.18em;color:${col}">${title.k}</div><div style="font-size:52px;font-weight:700;margin-top:18px;text-transform:uppercase">${title.t}</div><div style="font-size:26px;color:#aeb6c8;margin-top:14px">${sub}</div>`,r,{left:x+'px',top:'300px',width:'640px',height:'250px',padding:'40px 44px'});return c};
+  r.c1=mk(250,{k:'OPTION A',t:'Pay slowly'},'Subcontractors wait. Supply chains strain.','var(--muted)');
+  r.c2=mk(1030,{k:'OPTION B',t:'Automate blindly'},'One edited email. One fooled AI.','var(--red)');
+  r.addr=el('div','abs mono',`<span style="color:var(--muted)">Payee:</span> <span id="s3a">0x3A27CF27A8f88e3F21168736c841769cD9BB8191</span>`,r,{left:0,right:0,top:'640px',textAlign:'center',fontSize:'36px'});
+  r.q=el('div','abs','<span class="ser" style="color:var(--red);font-size:44px">…and the money goes somewhere else.</span>',r,{left:0,right:0,top:'720px',textAlign:'center'});
+},upd(r,t,S){sceneIn(r,t,S);show(r.h,t,.2,.8);show(r.c1,t,S.w('pay'),.7,{x:-40});show(r.c2,t,S.w('or'),.7,{x:40});
+  if(t>S.w('automate'))r.c1.style.opacity=lerp(1,.35,eo(prog(t,S.w('automate'),.6)));
+  show(r.addr,t,S.w('one',0),.7);
+  const A='0x3A27CF27A8f88e3F21168736c841769cD9BB8191',B='0x186A3983F92A172447F44948fFcF3F035Adb8D22';
+  const p=prog(t,S.w('change'),1.4);let out='';for(let i=0;i<A.length;i++){const sw=p*A.length*1.2>i+((i*7)%5);out+=sw?(A[i]===B[i]?B[i]:`<span style="color:var(--red)">${B[i]}</span>`):A[i]}
+  document.getElementById('s3a').innerHTML=out;show(r.q,t,S.w('who'),.8)}};
+
+SC.s04={globe:1,build(r){
+  r.tag=el('div','abs mono','QoreChain · Build Before Q-Day &nbsp;·&nbsp; <span style="color:var(--amber)">Track: Post-Quantum AI Agents</span>',r,{left:0,right:0,top:'250px',textAlign:'center',fontSize:'16px',letterSpacing:'.22em',textTransform:'uppercase',color:'#aab2c5'});
+  r.logo=el('div','abs',`<span style="display:inline-flex;gap:9px;margin-right:34px;vertical-align:middle;transform:translateY(-10px)"><i style="width:16px;height:96px;background:#e5484d;border-radius:4px;display:block"></i><i style="width:16px;height:96px;background:#3d5bff;border-radius:4px;display:block;margin-top:22px"></i><i style="width:16px;height:96px;background:#f5b62a;border-radius:4px;display:block;margin-top:-14px"></i></span><span style="font-weight:700">Payee</span><span class="ser" style="color:var(--amber);font-size:1.1em">Proof</span>`,r,{left:0,right:0,top:'350px',textAlign:'center',fontSize:'170px',letterSpacing:'-.02em'});
+  r.sub=el('div','abs','Every invoice, <span class="ser" style="color:var(--amber);font-size:1.15em">verified</span> before release.',r,{left:0,right:0,top:'600px',textAlign:'center',fontSize:'44px',fontWeight:500});
+  r.chips=el('div','abs mono','',r,{left:0,right:0,top:'705px',textAlign:'center',fontSize:'17px',color:'#c9d0e0'});
+  r.chips.innerHTML=['AI invoice reader','7 deterministic gates','on-chain spending limits','hybrid post-quantum authorization'].map(x=>`<span style="display:inline-block;margin:0 8px;padding:10px 18px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(10,14,26,.7)">${x}</span>`).join('');
+},upd(r,t,S){sceneIn(r,t,S);show(r.logo,t,.15,1.3,{blur:24,s:1.08,y:0});show(r.tag,t,.9,.8);show(r.sub,t,S.w('meet')+.5,.9);
+  [...r.chips.children].forEach((c,i)=>show(c,t,S.w('payment')+i*.22,.6,{y:16}))}};
+
+SC.s05={build(r){
+  kickHead(r,'● 01 / Approve <b>· on-chain commitment</b>','One human decision.<span class="ser">Committed on chain.</span>');
+  r.p=el('div','card',`<div class="mono" style="font-size:14px;letter-spacing:.18em;color:var(--muted)">FINANCE LEAD · QOREX OWNER</div><div style="font-size:34px;font-weight:700;margin:14px 0 26px">Verifies once</div>
+   <div class="ck" style="font-size:22px;color:#cdd3e1;margin:12px 0">✓&nbsp; Work completed on site</div><div class="ck" style="font-size:22px;color:#cdd3e1;margin:12px 0">✓&nbsp; Supplier confirmed over a known channel</div>`,r,{left:'96px',top:'300px',width:'560px',height:'300px',padding:'36px 40px'});
+  r.ar=el('div','abs','',r,{left:'680px',top:'448px',height:'3px',width:'190px',background:'linear-gradient(90deg,transparent,var(--amber))'});
+  r.c=el('div','card','',r,{left:'900px',top:'250px',width:'930px',height:'470px',padding:'38px 46px'});
+  r.c.innerHTML=`<div class="mono" style="font-size:24px;color:#fff"><span style="color:var(--amber)">approveMilestone</span>(<span style="color:#8fb0ff">M07</span>)</div><div class="mono" style="font-size:14px;color:var(--muted);margin-top:6px;letter-spacing:.12em">MILESTONEPAYMENTACCOUNT.SOL · OWNER-ONLY</div><div id="rows5" style="margin-top:30px"></div>`;
+  r.rows=[['supplierSigner','0x55CD1c04…EF7F6b1a','signing key'],['payoutWallet','0x3A27CF27…D9BB8191','payout wallet'],['amount','0.40 QOR','exact amount'],['payableAt','01 Dec 2026 · UTC','due date']].map(([k,v,n])=>el('div',null,`<div style="display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-top:1px solid var(--line)"><span class="mono" style="font-size:22px;color:#9aa3ba">${k}</span><span class="mono" style="font-size:28px;color:#fff">${v}</span></div>`,r.c.querySelector('#rows5')));
+},upd(r,t,S){sceneIn(r,t,S);const[K,H]=[r.children[0],r.children[1]];show(K,t,.1,.6);show(H,t,.25,.8);
+  show(r.p,t,S.w('finance'),.7,{x:-30});[...r.p.querySelectorAll('.ck')].forEach((c,i)=>show(c,t,S.w('checks')+i*.35,.5,{y:10}));
+  show(r.ar,t,S.w('commits'),.6,{x:-40,y:0});show(r.c,t,S.w('commits')+.2,.8,{x:40});
+  const keys=['signing','payout','exact','due'];r.rows.forEach((x,i)=>{show(x,t,S.w(keys[i]),.6,{y:14});const hl=eo(prog(t,S.w(keys[i]),.4))*(1-eo(prog(t,S.w(keys[i])+1.4,.8)));x.firstChild.style.background=`rgba(245,182,42,${.10*hl})`})}};
+
+SC.s06={build(r){
+  kickHead(r,'● 02 / Read <b>· untrusted input</b>','Signed text in.<span class="ser">Verbatim evidence out.</span>');
+  r.win=makeWin(r,320,200,1280,730,['02_desk_m07','03_signed','04_ai']);
+  r.chips=['✕ signing keys','✕ database writes','✕ transaction tools'].map((x,i)=>el('div','chip',`<span style="color:var(--red)">${x.slice(0,1)}</span>${x.slice(1)}`,r,{left:(1640)+'px',top:(520+i*74)+'px',transform:'none'}));
+  r.lab=el('div','chip','<span style="color:var(--amber)">AI reader</span> · read-only',r,{left:'1640px',top:'440px'});
+  r.ho=el('div','honest','Recorded local Anvil replay · chain 31337 · live judge desk at payeeproof.onrender.com',r,{top:'975px',display:'none'});
+},upd(r,t,S){sceneIn(r,t,S);show(r.children[0],t,.1,.6);show(r.children[1],t,.25,.8);
+  show(r.win.W,t,.3,.9,{y:40,s:.97});
+  camSet(r.win,t,[{t:0,r:[0,0,1600,900],img:'02_desk_m07'},{t:S.w('arrives'),r:[500,350,620,320]},{t:S.w('ai')-.3,r:[0,0,1600,900],img:'03_signed',cut:0,d:.9},{t:S.w('extracts'),r:[470,100,700,780],img:'04_ai',d:1.2},{t:S.w('verbatim'),r:[500,380,620,300],d:1.6}]);
+  hlBox(r.win,[528,388,545,205],t,S.w('signed'),S.w('ai')-.3);
+  hlBox(r.win,[530,440,560,120],t,S.w('verbatim')+1,S.end);
+  show(r.lab,t,S.w('reader'),.6,{x:30,y:0});
+  const kk=['keys','database','transaction'];r.chips.forEach((c,i)=>show(c,t,S.w(kk[i]),.55,{x:30,y:0}))}};
+
+SC.s07={build(r){
+  kickHead(r,'● 02 / Verify <b>· seven deterministic gates</b>','Seven gates.<span class="ser">No judgement calls.</span>');
+  const G=[['Supplier signature','EIP-712 recovers 0x55CD1c04…EF7F6b1a','signature'],['Source byte digest','Keccak-256 over the exact UTF-8 bytes','byte'],['Requested wallet','= buyer-approved 0x3A27CF27…D9BB8191','payee'],['Signed amount','0.40 QOR = 400000000000000000 wei','amount'],['Quoted evidence','7 / 7 verbatim source lines','quoted'],['Milestone & buyer','M07 bound to buyer and contract','milestone'],['Due window','payable 01 Dec 2026 · envelope unexpired','due']];
+  r.rows=G.map((g,i)=>el('div',null,`<div style="display:flex;align-items:center;gap:28px;height:84px;border-bottom:1px solid var(--line)"><span class="mono" style="color:var(--muted);font-size:18px;width:30px">0${i+1}</span><span style="font-size:30px;font-weight:600;width:340px">${g[0]}</span><span class="mono" style="font-size:19px;color:#9aa3ba;flex:1">${g[1]}</span><span class="badge ok">MATCH</span></div>`,r,{position:'absolute',left:'96px',width:'1300px',top:(250+i*86)+'px'}));
+  r.keys=G.map(g=>g[2]);
+  r.ring=el('div','abs',`<svg width="300" height="300" viewBox="0 0 300 300"><circle cx="150" cy="150" r="128" stroke="rgba(255,255,255,.08)" stroke-width="12" fill="none"/><circle id="rg" cx="150" cy="150" r="128" stroke="#3ddc97" stroke-width="12" fill="none" stroke-linecap="round" transform="rotate(-90 150 150)" stroke-dasharray="804" stroke-dashoffset="804"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div id="rgn" style="font-family:SER;font-size:110px;line-height:1">0/7</div><div class="mono" style="font-size:15px;letter-spacing:.2em;color:var(--green);margin-top:6px">READY TO SETTLE</div></div>`,r,{left:'1500px',top:'420px',width:'300px',height:'300px'});
+},upd(r,t,S){sceneIn(r,t,S);show(r.children[0],t,.1,.6);show(r.children[1],t,.25,.8);
+  let n=0;r.rows.forEach((x,i)=>{const a=S.w(r.keys[i]);show(x,t,Math.min(a-.6,.6+i*.12),.6,{x:-30,y:0});const b=x.querySelector('.badge');const p=eo(prog(t,a,.35));b.style.opacity=p;b.style.transform=`scale(${lerp(1.4,1,p)})`;if(t>=a)n++;
+    x.firstChild.style.background=`rgba(61,220,151,${.07*eo(prog(t,a,.3))*(1-eo(prog(t,a+.8,.6)))})`});
+  show(r.ring,t,.8,.8,{y:0,s:.9});document.getElementById('rg').setAttribute('stroke-dashoffset',804*(1-n/7));document.getElementById('rgn').textContent=n+'/7';
+  r.ring.lastChild.lastChild.style.opacity=eo(prog(t,S.w('seven',1),.5))}};
+
+SC.s08={build(r){
+  kickHead(r,'● 03 / Settle <b>· agent-only, storage-bound</b>','One function.<span class="ser">Storage decides who gets paid.</span>');
+  const L=[['<span style="color:#c792ea">function</span> <span style="color:var(--amber)">settle</span>(Invoice calldata invoice, bytes calldata signature) <span style="color:#c792ea">external</span> nonReentrant {',0],
+  ['  Grant <span style="color:#c792ea">storage</span> grant = grants[msg.sender];',1],
+  ['  Milestone <span style="color:#c792ea">storage</span> m = milestones[invoice.milestoneId];',1],
+  ['  <span style="color:#c792ea">if</span> (invoice.payoutWallet != m.payoutWallet || invoice.amount != m.amount) <span style="color:var(--red)">revert InvoiceMismatch</span>();',1],
+  ['  <span style="color:#c792ea">if</span> (ECDSA.recover(digest, signature) != m.supplierSigner) <span style="color:var(--red)">revert InvalidSigner</span>();',1],
+  ['  <span style="color:#c792ea">if</span> (m.amount > grant.perPaymentCap || m.amount > grant.remainingBudget) <span style="color:var(--red)">revert BudgetExceeded</span>();',1],
+  ['  m.state = State.<span style="color:var(--green)">Paid</span>;',2],
+  ['  grant.remainingBudget -= m.amount;',2],
+  ['  payable(<span style="color:var(--amber)">m.payoutWallet</span>).call{value: <span style="color:var(--amber)">m.amount</span>}("");',3],
+  ['}',0]];
+  r.code=el('div','card','',r,{left:'96px',top:'250px',width:'1180px',height:'560px',padding:'34px 0'});
+  r.code.innerHTML=`<div class="mono" style="font-size:13px;letter-spacing:.16em;color:var(--muted);padding:0 36px 16px">CONTRACTS/SRC/MILESTONEPAYMENTACCOUNT.SOL · EXCERPT</div>`;
+  r.lines=L.map(([h,g])=>{const d=el('div','mono',h,r.code,{fontSize:'19px',padding:'9px 36px',whiteSpace:'pre',color:'#cfd6e6'});d.g=g;return d});
+  // flow
+  const node=(y,a,b,c)=>el('div','card',`<div class="mono" style="font-size:13px;letter-spacing:.16em;color:var(--muted)">${a}</div><div style="font-size:26px;font-weight:700;margin-top:6px">${b}</div><div class="mono" style="font-size:16px;color:#9aa3ba;margin-top:4px">${c}</div>`,r,{left:'1340px',top:y+'px',width:'480px',height:'130px',padding:'22px 28px'});
+  r.n1=node(250,'SETTLEMENT AGENT','settle(M07)','classical testnet key · no admin');
+  r.n2=node(465,'PAYMENT ACCOUNT','milestones[M07]','payee + amount from storage');
+  r.n3=node(680,'NORTHLINE JOINERY','+0.40 QOR','0x3A27CF27…D9BB8191');
+  r.tok=el('div','abs','',r,{left:'1572px',width:'16px',height:'16px',borderRadius:'50%',background:'var(--amber)',boxShadow:'0 0 30px var(--amber)'});
+},upd(r,t,S){sceneIn(r,t,S);show(r.children[0],t,.1,.6);show(r.children[1],t,.25,.8);show(r.code,t,.4,.8,{x:-30,y:0});
+  const g=[S.w('calls'),S.w('contract'),S.w('marks'),S.w('transfers')];
+  r.lines.forEach(l=>{let on=0;if(l.g===0)on=t>g[0]&&t<g[1]?1:0;else{const a=l.g===1?g[1]:l.g===2?g[2]:g[3];const b=l.g===1?g[2]:l.g===2?g[3]:S.end;on=t>a&&t<b?1:0}
+    l.style.background=on?'rgba(245,182,42,.10)':'transparent';l.style.boxShadow=on?'inset 4px 0 0 var(--amber)':'none';l.style.opacity=t>g[0]?(on?1:.45):1});
+  show(r.n1,t,g[0],.6,{x:30,y:0});show(r.n2,t,g[1],.6,{x:30,y:0});show(r.n3,t,g[3],.6,{x:30,y:0});
+  const p1=eio(prog(t,g[0]+.4,1.2)),p2=eio(prog(t,g[3]+.2,1.4));let y=-100,o=0;
+  if(t>g[0]+.4&&t<g[1]+1){y=lerp(380,465,p1);o=1}if(t>g[3]+.2){y=lerp(595,680,p2);o=1-prog(t,g[3]+1.6,.3)}
+  r.tok.style.top=y+'px';r.tok.style.opacity=o}};
+
+SC.s09={build(r){
+  kickHead(r,'● 03 / Settle <b>· receipt decoded on chain</b>','Paid exactly once.<span class="ser">Proven by the receipt.</span>');
+  r.win=makeWin(r,96,200,1180,730,['05_proof','09_dup']);
+  const st=(y,k,a,b,col)=>el('div','card',`<div class="mono" style="font-size:14px;letter-spacing:.16em;color:var(--muted)">${k}</div><div style="font-family:SER;font-size:64px;margin-top:4px;color:${col}">${a} <span style="font-size:.55em;color:#9aa3ba">${b}</span></div>`,r,{left:'1320px',top:y+'px',width:'500px',height:'150px',padding:'24px 30px'});
+  r.a=st(240,'SUPPLIER BALANCE','+0.40','QOR · 10,000.00 → 10,000.40','var(--green)');
+  r.b=st(410,'AGENT BUDGET','0.60','QOR left · was 1.00','var(--amber)');
+  r.c=el('div','card',`<div class="mono" style="font-size:14px;letter-spacing:.16em;color:var(--muted)">SETTLEMENT TX · BLOCK 7</div><div class="mono" style="font-size:17px;margin-top:10px;color:#cfd6e6;word-break:break-all">0x66954be0f7088a2886fba465ea709464985910ec8138e054bf1cf0a09813c2d1</div>`,r,{left:'1320px',top:'580px',width:'500px',height:'150px',padding:'24px 30px'});
+  r.once=el('div','abs',`<span class="badge ok" style="font-size:22px;padding:14px 24px">✓ DUPLICATE → ORIGINAL RECEIPT · PAYS ONCE</span>`,r,{left:'1320px',top:'770px'});
+  r.ho=el('div','honest','Recorded local Anvil replay · chain 31337 · contract 0x206616bd…b4235337',r,{top:'178px',textAlign:'left',left:'98px'});
+},upd(r,t,S){sceneIn(r,t,S);show(r.children[0],t,.1,.6);show(r.children[1],t,.25,.8);show(r.win.W,t,.2,.8,{y:40});
+  camSet(r.win,t,[{t:0,r:[500,80,600,720],img:'05_proof'},{t:S.w('receipt'),r:[520,200,580,240]},{t:S.w('supplier'),r:[520,640,560,140]},{t:S.w('deliver'),r:[0,0,1600,900],img:'09_dup',d:.9},{t:S.w('original')-.4,r:[1130,60,360,230],d:1.2}]);
+  hlBox(r.win,[530,226,560,30],t,S.w('receipt')+.6,S.w('supplier'));
+  hlBox(r.win,[530,700,555,70],t,S.w('supplier')+.8,S.w('deliver'));
+  hlBox(r.win,[1150,100,320,160],t,S.w('original')+.6,S.end);
+  show(r.a,t,S.w('supplier'),.6,{x:30,y:0});show(r.b,t,S.w('agent'),.6,{x:30,y:0});show(r.c,t,S.w('decodes'),.6,{x:30,y:0});show(r.once,t,S.w('pays'),.5,{y:0,s:1.15});show(r.ho,t,.8,.6)}};
+
+SC.s10={build(r){
+  kickHead(r,'● 04 / Catch <b>· invoice M08</b>','Same signature.<span class="ser">Different wallet.</span>');
+  r.win=makeWin(r,96,200,1240,730,['06_m08']);
+  r.ch=[['✓','supplier','var(--green)'],['✓','amount','var(--green)'],['✓','signature','var(--green)'],['!','payout wallet','var(--amber)']].map(([i,x,c],k)=>el('div','chip',`<span style="color:${c};font-weight:600">${i}</span>&nbsp; ${x}`,r,{left:'1390px',top:(330+k*86)+'px',fontSize:'22px',borderColor:k==3?'rgba(245,182,42,.6)':'rgba(255,255,255,.14)'}));
+},upd(r,t,S){sceneIn(r,t,S);show(r.children[0],t,.1,.6);show(r.children[1],t,.25,.8);show(r.win.W,t,.2,.8,{y:40});
+  camSet(r.win,t,[{t:0,r:[0,0,1600,900],img:'06_m08'},{t:S.w('same'),r:[500,350,620,320],d:1.4},{t:S.w('payout'),r:[520,470,560,60],d:1.2}]);
+  hlBox(r.win,[540,486,420,26],t,S.w('payout')+.5,S.end);
+  ['supplier','amount','signature','payout'].forEach((k,i)=>show(r.ch[i],t,S.w(k),.5,{x:30,y:0}))}};
+
+SC.s11={build(r){
+  kickHead(r,'● 04 / Catch <b>· why held?</b>','Held.<span class="ser">Character by character.</span>');
+  const A='0x3A27CF27A8f88e3F21168736c841769cD9BB8191',B='0x186A3983F92A172447F44948fFcF3F035Adb8D22';
+  const line=(lab,s,o,col)=>el('div',null,`<div class="mono" style="font-size:15px;letter-spacing:.2em;color:${col};margin-bottom:12px">${lab}</div><div class="mono addr" style="font-size:50px;letter-spacing:.02em">${[...s].map((c,i)=>`<span data-d="${c!==o[i]?1:0}">${c}</span>`).join('')}</div>`,r,{position:'absolute',left:'96px',top:lab.startsWith('BUYER')?'270px':'420px'});
+  r.l1=line('BUYER-APPROVED WALLET · ON CHAIN',A,B,'var(--green)');r.l2=line('SIGNED INVOICE REQUESTS',B,A,'var(--red)');
+  r.stamp=el('div','abs',`<span style="display:inline-block;border:4px solid var(--amber);color:var(--amber);font-family:MONO;font-weight:600;font-size:44px;letter-spacing:.14em;padding:14px 30px;border-radius:12px;white-space:nowrap">HELD · PAYEE_CHANGED</span>`,r,{left:'1150px',top:'150px',transform:'rotate(-4deg)'});
+  r.no=el('div','card',`<div style="font-size:30px;font-weight:700">No one-click override.</div><div style="font-size:24px;color:#aeb6c8;margin-top:12px;line-height:1.4">Verify the new wallet out of band → owner cancels M08 → owner approves a replacement milestone.</div>`,r,{left:'96px',top:'610px',width:'860px',height:'190px',padding:'30px 36px'});
+  r.rv=el('div','card',`<div class="mono" style="font-size:14px;letter-spacing:.16em;color:var(--muted)">DIRECT SETTLE() ATTEMPT · ETH_CALL SIMULATION</div><div class="mono" style="font-size:30px;margin-top:16px;color:var(--red)">revert InvoiceMismatch()</div><div class="mono" style="font-size:16px;color:#9aa3ba;margin-top:12px">invoice.payoutWallet ≠ m.payoutWallet</div>`,r,{left:'1000px',top:'610px',width:'820px',height:'190px',padding:'30px 36px'});
+},upd(r,t,S){sceneIn(r,t,S);show(r.children[0],t,.1,.6);show(r.children[1],t,.25,.8);show(r.l1,t,.3,.7,{x:-30,y:0});show(r.l2,t,.6,.7,{x:-30,y:0});
+  const a=S.w('characters');[r.l1,r.l2].forEach((L,k)=>{const sp=[...L.querySelectorAll('[data-d="1"]')];sp.forEach((s,i)=>{const p=eo(prog(t,a+i*.025,.3));s.style.color=k?`rgba(255,90,95,${.35+.65*p})`:`rgba(255,255,255,1)`;s.style.background=`rgba(${k?'255,90,95':'61,220,151'},${.18*p})`;s.style.borderRadius='4px'});
+    [...L.querySelectorAll('[data-d="0"]')].forEach(s=>s.style.color=`rgba(238,241,247,${1-.6*eo(prog(t,a,.4))})`)});
+  show(r.stamp,t,S.w('holds'),.35,{y:0,s:1.6,blur:0});show(r.no,t,S.w('no'),.6);show(r.rv,t,S.w('contract'),.6)}};
+
+SC.s12={build(r){
+  kickHead(r,'● 05 / Authorize <b>· QoreChain Diana</b>','Post-quantum.<span class="ser">Scoped to the bone.</span>');
+  r.zone=el('div','abs','',r,{left:'640px',top:'235px',width:'1200px',height:'560px',border:'2px dashed rgba(255,255,255,.16)',borderRadius:'26px'});
+  r.zl=el('div','abs mono','HOSTED RUNTIME',r,{left:'664px',top:'250px',fontSize:'13px',letterSpacing:'.2em',color:'var(--muted)'});
+  r.op=el('div','card',`<div class="mono" style="font-size:13px;letter-spacing:.16em;color:var(--muted)">OPERATOR · OFFLINE</div><div style="font-size:30px;font-weight:700;margin-top:10px">Hybrid signature</div><div class="mono" style="font-size:20px;color:var(--amber);margin-top:14px">ML-DSA-87</div><div class="mono" style="font-size:20px;color:#9aa3ba;margin-top:4px">+ secp256k1</div><div style="font-size:18px;color:#aeb6c8;margin-top:18px">Post-quantum key never touches the server</div>`,r,{left:'96px',top:'330px',width:'470px',height:'330px',padding:'30px 34px'});
+  r.ar=el('div','abs','',r,{left:'572px',top:'492px',height:'3px',width:'110px',background:'linear-gradient(90deg,transparent,var(--amber))'});
+  r.w=el('div','card',`<div class="mono" style="font-size:13px;letter-spacing:.16em;color:var(--muted)">MsgOpenEVMWindow · native</div><div style="display:flex;gap:18px;margin-top:22px" id="nums"></div>`,r,{left:'700px',top:'300px',width:'640px',height:'330px',padding:'30px 34px'});
+  r.nums=[['1','target contract','one'],['3','transactions','three'],['120','blocks','hundred']].map(([n,l,k])=>{const d=el('div',null,`<div style="font-family:SER;font-size:100px;line-height:1;color:#fff">${n}</div><div class="mono" style="font-size:16px;color:#9aa3ba;margin-top:8px">${l}</div>`,r.w.querySelector('#nums'),{flex:'1',background:'rgba(255,255,255,.03)',border:'1px solid var(--line)',borderRadius:'14px',padding:'22px 20px',height:'190px'});d.k=k;return d});
+  r.ag=el('div','card',`<div class="mono" style="font-size:13px;letter-spacing:.16em;color:var(--muted)">SMART ACCOUNT SPENDING RULES</div><div style="display:flex;gap:40px;margin-top:16px"><div><div style="font-family:SER;font-size:64px;color:var(--amber)">0.50</div><div class="mono" style="font-size:15px;color:#9aa3ba">QOR cap per payment</div></div><div><div style="font-family:SER;font-size:64px;color:var(--amber)">1.00</div><div class="mono" style="font-size:15px;color:#9aa3ba">QOR total budget</div></div></div>`,r,{left:'1370px',top:'300px',width:'440px',height:'330px',padding:'30px 34px'});
+  r.ft=el('div','abs mono','EVM 9800 · qorechain-diana · @qorechain/sdk 0.14 · operator flow in scripts/diana.mjs',r,{left:'700px',top:'680px',fontSize:'16px',color:'#8a93a8'});
+  r.ho=el('div','honest','Diana rail integrated · testnet deployment pending funded operator keys',r,{top:'178px',textAlign:'left',left:'98px'});
+},upd(r,t,S){sceneIn(r,t,S);show(r.children[0],t,.1,.6);show(r.children[1],t,.25,.8);
+  show(r.op,t,S.w('hybrid'),.7,{x:-30,y:0});show(r.ar,t,S.w('ml-dsa')-.2,.5,{x:-30,y:0});show(r.w,t,S.w('ml-dsa'),.7);
+  r.nums.forEach(n=>{const a=S.w(n.k);show(n,t,a,.5,{y:16,s:1.1});n.style.borderColor=t>a&&t<a+1.2?'rgba(245,182,42,.6)':'rgba(255,255,255,.09)'});
+  show(r.ag,t,S.w('caps'),.7,{x:30,y:0});show(r.ft,t,S.w('caps'),.7);
+  show(r.zone,t,S.w('never'),.6,{y:0,s:1.02});show(r.zl,t,S.w('never'),.6);show(r.ho,t,1,.6);
+  r.op.style.boxShadow=t>S.w('never')?`0 0 0 2px rgba(245,182,42,${.6*eo(prog(t,S.w('never'),.5))}),0 30px 90px rgba(0,0,0,.55)`:''}};
+
+SC.s13={build(r){
+  kickHead(r,'● 06 / Prove <b>· crash-safe, traceable</b>','Restart-proof.<span class="ser">Judge-traceable.</span>');
+  const steps=[['01','sign tx','EIP-1559 · agent key'],['02','persist','hash + nonce · SQLite WAL'],['03','broadcast','settle(invoice, sig)'],['04','reconcile','receipt + MilestoneSettled']];
+  r.st=steps.map((s,i)=>el('div','card',`<div class="mono" style="font-size:13px;color:var(--muted);letter-spacing:.16em">${s[0]}</div><div style="font-size:32px;font-weight:700;margin-top:8px">${s[1]}</div><div class="mono" style="font-size:15px;color:#9aa3ba;margin-top:8px">${s[2]}</div>`,r,{left:(96+i*440)+'px',top:'290px',width:'400px',height:'160px',padding:'26px 30px'}));
+  r.rs=el('div','abs',`<span class="badge warn" style="font-size:18px;padding:10px 18px">⟳ worker restart</span>&nbsp;&nbsp;<span style="font-size:24px;color:#cfd6e6">→ looks up the persisted hash · <span style="color:var(--green)">no double payment</span></span>`,r,{left:'96px',top:'490px'});
+  r.win=makeWin(r,420,270,1080,640,['01_hero','10_m09']);
+  r.nw=el('div','chip','<span style="color:var(--green)">●</span> /judge · no wallet required',r,{left:'1530px',top:'420px'});
+},upd(r,t,S){sceneIn(r,t,S);show(r.children[0],t,.1,.6);show(r.children[1],t,.25,.8);
+  const ks=['signed','saved','broadcast','restart'];r.st.forEach((s,i)=>{show(s,t,S.w(ks[i])+(i==2?.3:0),.6,{x:-20,y:0})});show(r.rs,t,S.w('reconciles'),.6);
+  const sw=S.w('anyone')-.4;const out=eio(prog(t,sw,.6));[...r.st,r.rs].forEach(e=>{if(out>0){e.style.opacity=parseFloat(e.style.opacity)*(1-out);e.style.transform+=` translateY(${-60*out}px)`}});
+  show(r.win.W,t,sw+.3,.9,{y:60});camSet(r.win,t,[{t:0,r:[0,0,1600,900],img:'01_hero'},{t:S.w('original'),r:[0,0,1600,900],img:'10_m09',d:.8},{t:S.w('exact'),r:[1100,60,500,420],d:1.4}]);
+  show(r.nw,t,S.w('no'),.6,{x:30,y:0})}};
+
+SC.s14={globe:1,build(r){
+  r.logo=el('div','abs',`<span style="font-weight:700">Payee</span><span class="ser" style="color:var(--amber);font-size:1.1em">Proof</span>`,r,{left:0,right:0,top:'300px',textAlign:'center',fontSize:'150px'});
+  r.w=el('div','abs mono','',r,{left:0,right:0,top:'500px',textAlign:'center',fontSize:'24px',letterSpacing:'.3em',fontWeight:600});
+  r.w.innerHTML=[['VERIFY','#8fb0ff'],['HOLD','var(--amber)'],['SETTLE','var(--green)'],['PROVE','#fff']].map(([x,c])=>`<span style="color:${c}">${x}</span>`).join('<span style="color:#56607a"> · </span>');
+  r.tl=el('div','abs','Pay subcontractors on time. <span class="ser" style="color:var(--amber);font-size:1.15em">And only the right ones.</span>',r,{left:0,right:0,top:'580px',textAlign:'center',fontSize:'40px',fontWeight:500});
+  r.l=el('div','abs mono',`<div style="font-size:26px;color:#fff">payeeproof.onrender.com</div><div style="font-size:19px;color:#9aa3ba;margin-top:10px">github.com/updatingmyhim/payeee-proof · MIT</div><div style="font-size:14px;color:#6f7891;margin-top:22px;letter-spacing:.2em">QORECHAIN BUILD BEFORE Q-DAY · POST-QUANTUM AI AGENTS</div>`,r,{left:0,right:0,top:'700px',textAlign:'center'});
+},upd(r,t,S){r.style.opacity=eo(prog(t,0,.6));show(r.logo,t,.1,1.2,{blur:24,s:1.06,y:0});show(r.w,t,S.w('payeeproof')+.6,.8);show(r.tl,t,S.w('pay'),.8);show(r.l,t,S.w('right')+.4,.9)}};
+
+// ---------- background
+const bg=document.getElementById('bg').getContext('2d'),dc=document.getElementById('dots').getContext('2d');
+const N=1400,pts=[];for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,rr=Math.sqrt(1-y*y),th=i*2.39996;pts.push([Math.cos(th)*rr,y,Math.sin(th)*rr])}
+const field=[];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;for(let i=0;i<160;i++)field.push([rnd()*1920,rnd()*1080,rnd()*1.6+.4,rnd()*.4+.1,rnd()*6.28]);
+function drawBg(t,glow,accent){bg.fillStyle='#05070d';bg.fillRect(0,0,1920,1080);
+  const g1=bg.createRadialGradient(1500+80*Math.sin(t*.07),180,0,1500,180,900);g1.addColorStop(0,`rgba(61,91,255,${.22*glow})`);g1.addColorStop(1,'rgba(61,91,255,0)');bg.fillStyle=g1;bg.fillRect(0,0,1920,1080);
+  const g2=bg.createRadialGradient(250,950+60*Math.cos(t*.05),0,250,950,800);g2.addColorStop(0,accent==='red'?'rgba(255,90,95,.16)':'rgba(245,182,42,.10)');g2.addColorStop(1,'rgba(0,0,0,0)');bg.fillStyle=g2;bg.fillRect(0,0,1920,1080)}
+function drawDots(t,globe){dc.clearRect(0,0,1920,1080);
+  for(const f of field){const x=(f[0]+t*f[3]*8)%1920,y=(f[1]-t*f[3]*5+1080)%1080;dc.fillStyle=`rgba(170,185,230,${.18+.12*Math.sin(t+f[4])})`;dc.fillRect(x,y,f[2],f[2])}
+  if(globe>0){const a=t*.18,ca=Math.cos(a),sa=Math.sin(a),tl=.35,ct=Math.cos(tl),st=Math.sin(tl);const R=430;
+    for(const p of pts){let x=p[0]*ca-p[2]*sa,z=p[0]*sa+p[2]*ca,y=p[1];const y2=y*ct-z*st,z2=y*st+z*ct;const al=(z2+1)/2;
+      dc.fillStyle=`rgba(${z2>0?'150,170,255':'90,100,150'},${globe*(.08+.45*al*al)})`;const s=1+1.6*al;dc.fillRect(960+x*R-s/2,520+y2*R-s/2,s,s)}}}
+// ---------- build
+const roots={};for(const s of TL){const r=el('div','scene',null,stage);r.dataset.id=s.id;SC[s.id].build(r);roots[s.id]=r}
+const cap=document.getElementById('cap'),tag=document.getElementById('tag');
+let capFor=null;
+window.render=function(T){
+  let glob=0,accent='';
+  for(const s of TL){const r=roots[s.id];const lt=T-s.start;if(lt<-0.01||lt>s.dur+0.01){r.style.display='none';continue}r.style.display='block';
+    const S=ctx(s);SC[s.id].upd(r,lt,S);if(SC[s.id].globe)glob=Math.max(glob,eo(prog(lt,0,1))*(1-eio(prog(lt,s.dur-.5,.5))));if(['s02','s03','s11'].includes(s.id))accent='red'}
+  if(T>TL[13].start)glob=Math.max(glob,eo(prog(T-TL[13].start,0,1)));
+  drawBg(T,1,accent);drawDots(T,glob);
+  // caption
+  const s=TL.find(s=>T>=s.vo-.2&&T<=s.vo+s.vodur+.5);
+  if(s){if(!s.chunks){s.chunks=[];let cur=[];s.words.forEach((w,i)=>{cur.push(i);const end=/[.?!]$/.test(w)||(/,$/.test(w)&&cur.length>=9);if((end&&cur.length>=4)||i===s.words.length-1){s.chunks.push(cur);cur=[]}});if(cur.length)s.chunks.push(cur)}
+    let ci=0;for(let k=0;k<s.chunks.length;k++){if(T>=s.wt[s.chunks[k][0]]-.15)ci=k}
+    const key=s.id+ci;if(capFor!==key){cap.innerHTML=s.chunks[ci].map(i=>`<span>${s.words[i]}</span>`).join(' ');capFor=key}
+    const sp=cap.children,idx=s.chunks[ci];for(let j=0;j<sp.length;j++){const p=clamp((T-s.wt[idx[j]]+.05)/.18);sp[j].style.color=`rgba(238,241,247,${.32+.68*p})`}
+    cap.style.opacity=eo(prog(T,s.vo-.2,.3))*(1-eio(prog(T,s.vo+s.vodur+.2,.3)))}else cap.style.opacity=0;
+  const appSc=T>TL[4].start&&T<TL[13].start;tag.innerHTML='PAYEEPROOF · POST-QUANTUM AI AGENTS';tag.style.opacity=appSc?.9:0;
+  const f=document.getElementById('fade');f.style.opacity=Math.max(1-eo(prog(T,0,.8)),eio(prog(T,TOTAL-1.2,1.2)));
+};
+window.render(0);
+</script></body></html>
