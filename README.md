@@ -6,7 +6,7 @@ PayeeProof is a zero-trust accounts-payable desk for small construction builders
 
 | | |
 | - | - |
-| **Live demo** (no wallet needed) | https://payeeproof.onrender.com |
+| **Live demo** | https://payeeproof.onrender.com |
 | **Track** | QoreChain Build Before Q-Day · **Post-Quantum AI Agents** |
 | **Network** | QoreChain Diana testnet · EVM chain `9800` · native chain `qorechain-diana` |
 | **Demo video** | [`demo/PayeeProof-demo.mp4`](demo/PayeeProof-demo.mp4) (2:55) |
